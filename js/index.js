@@ -148,7 +148,7 @@ function loadGameHistory() {
     const savedStats = localStorage.getItem('hangman-game-stats');
     
     if (savedHistory) {
-      gameHistory = JSON.parse(savedHistory);
+      gameHistory = JSON.parse(savedStats);
     }
     
     if (savedStats) {
@@ -436,12 +436,6 @@ function animateWin() {
   // Add green color and bounce animation
   gameContainer.classList.add('win-animation');
   wordEl.classList.add('bounce-animation');
-  
-  // Remove animations after completion
-  setTimeout(() => {
-    gameContainer.classList.remove('win-animation');
-    wordEl.classList.remove('bounce-animation');
-  }, 3000);
 }
 
 function animateLoss() {
@@ -451,12 +445,6 @@ function animateLoss() {
   // Add red color and shake animation
   gameContainer.classList.add('loss-animation');
   figureContainer.classList.add('shake-animation');
-  
-  // Remove animations after completion
-  setTimeout(() => {
-    gameContainer.classList.remove('loss-animation');
-    figureContainer.classList.remove('shake-animation');
-  }, 3000);
 }
 
 // Background animation functions
